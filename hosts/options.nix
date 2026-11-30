@@ -30,6 +30,7 @@ in
       autoGarbageCollection.enable = mkFeat { default = true; };
       boot.enable = mkFeat { default = true; };
       git.enable = mkFeat { default = true; };
+      gpg.enable = mkFeat { default = f.system.git.enable; };
       locale.enable = mkFeat { default = true; };
       keymap.enable = mkFeat { default = true; };
       users.enable = mkFeat { default = true; };
@@ -140,6 +141,10 @@ in
       {
         assertion = !(f.apps.dev.lazygit.enable && !f.system.git.enable);
         message = "my.features.apps.dev.lazygit requires my.features.system.git.";
+      }
+      {
+        assertion = !(f.system.gpg.enable && !f.system.git.enable);
+        message = "my.features.system.gpg requires my.features.system.git.";
       }
       {
         assertion = !(f.apps.gazelle.enable && !f.system.networking.enable);

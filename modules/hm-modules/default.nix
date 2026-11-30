@@ -8,6 +8,7 @@
     ./apps/browser/firefox.nix
     ./apps/gazelle.nix
     ./apps/dev/git.nix
+    ./apps/dev/gpg.nix
     ./system/hyprland/hyprland.nix
     ./apps/dev/kitty.nix
     ./system/hyprland/mako.nix
