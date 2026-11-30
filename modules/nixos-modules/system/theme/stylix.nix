@@ -41,6 +41,7 @@
       {
         stylix.targets = {
           waybar.addCss = false;
+          rofi.enable = false;
           firefox.colorTheme.enable = true;
           firefox.profileNames = [ "codevogel" ];
         };
