@@ -26,6 +26,9 @@
     system = {
       boot.enable = false;
       networking.enable = false;
+
+      #TODO:
+      # gpg.signingKey = "<key id or fingerprint>";
     };
   };
 

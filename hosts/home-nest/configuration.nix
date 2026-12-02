@@ -10,6 +10,7 @@
   my.features.system.nvidia.enable = true;
   my.features.system.bluetooth.enable = false;
   my.features.apps.dev.docker.enable = false;
+  my.features.system.gpg.signingKey = "C0B82F4535DF1383";
 
   hardware.nvidia.open = true;
 

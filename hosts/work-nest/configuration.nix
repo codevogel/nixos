@@ -1,4 +1,9 @@
-{ lib, config, pkgs, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -9,6 +14,8 @@
   my.features.system.hyprland.waybar.laptopModules.enable = true;
   my.features.system.nvidia.enable = true;
   my.features.apps.steam.enable = true;
+  #TODO:
+  # my.features.system.gpg.signingKey = "<key id or fingerprint>";
 
   hardware.nvidia.prime = {
     offload = {
@@ -28,49 +35,49 @@
   home-manager.users."codevogel" =
     { lib, pkgs, ... }:
     {
-    wayland.windowManager.hyprland = {
-      settings = {
-        monitor = [
-          "eDP-1, 1920x1200, auto, 1"
-          "DP-2, 1920x1080, 0x0, 1"
-        ];
-        input = {
-          kb_options = "ctrl:nocaps";
+      wayland.windowManager.hyprland = {
+        settings = {
+          monitor = [
+            "eDP-1, 1920x1200, auto, 1"
+            "DP-2, 1920x1080, 0x0, 1"
+          ];
+          input = {
+            kb_options = "ctrl:nocaps";
+          };
         };
       };
-    };
 
-    # Unity 6000.6+ UnityShaderCompiler links libdxcompiler.so, which NEEDS
-    # libtinfo.so.6 via RUNPATH $ORIGIN/../lib (Editor/Data/lib), a dir the
-    # Unity Editor download doesn't ship. RUNPATH is resolved by the dynamic
-    # loader independent of LD_LIBRARY_PATH/env, so symlink it in directly.
-    # See: https://github.com/NixOS/nixpkgs/issues/561247
-    home.activation.unityShaderCompilerLibtinfoFix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      shopt -s nullglob
-      for tools in "$HOME"/Unity/Hub/Editor/*/Editor/Data/Tools; do
-        libDir="$tools/../lib"
-        run mkdir -p "$libDir"
-        run ln -sf "${pkgs.ncurses}/lib/libtinfo.so.6" "$libDir/libtinfo.so.6"
-      done
-    '';
-
-    home.file.".config/hypr/codevogel/monitors.lua" = {
-      text = lib.mkForce ''
-        hl.monitor({
-          output = "eDP-1",
-          mode = "preferred",
-          position = "1920x0",
-          scale = 1,
-        })
-        hl.monitor({
-          output = "DP-1",
-          mode = "preferred",
-          position = "0x0",
-          scale = 1,
-        })
+      # Unity 6000.6+ UnityShaderCompiler links libdxcompiler.so, which NEEDS
+      # libtinfo.so.6 via RUNPATH $ORIGIN/../lib (Editor/Data/lib), a dir the
+      # Unity Editor download doesn't ship. RUNPATH is resolved by the dynamic
+      # loader independent of LD_LIBRARY_PATH/env, so symlink it in directly.
+      # See: https://github.com/NixOS/nixpkgs/issues/561247
+      home.activation.unityShaderCompilerLibtinfoFix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        shopt -s nullglob
+        for tools in "$HOME"/Unity/Hub/Editor/*/Editor/Data/Tools; do
+          libDir="$tools/../lib"
+          run mkdir -p "$libDir"
+          run ln -sf "${pkgs.ncurses}/lib/libtinfo.so.6" "$libDir/libtinfo.so.6"
+        done
       '';
+
+      home.file.".config/hypr/codevogel/monitors.lua" = {
+        text = lib.mkForce ''
+          hl.monitor({
+            output = "eDP-1",
+            mode = "preferred",
+            position = "1920x0",
+            scale = 1,
+          })
+          hl.monitor({
+            output = "DP-1",
+            mode = "preferred",
+            position = "0x0",
+            scale = 1,
+          })
+        '';
+      };
     };
-  };
 
   networking = {
     hostName = lib.mkForce "work-nest";

@@ -19,11 +19,12 @@
       pinentry.package = pkgs.pinentry-curses;
     };
 
-    # Sign all commits and tags. With no explicit key, git picks the
-    # secret key matching the committer email.
+    # Sign all commits and tags with this host's key, set per host via
+    # my.features.system.gpg.signingKey. With no key (null), git picks
+    # the secret key matching the committer email.
     programs.git.signing = {
       format = "openpgp";
-      key = null;
+      key = osConfig.my.features.system.gpg.signingKey;
       signByDefault = true;
     };
   };
