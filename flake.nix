@@ -116,6 +116,26 @@
           ];
         };
 
+        couch-nest = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs self; };
+          modules = [
+            ./hosts/couch-nest/configuration.nix
+            stylix.nixosModules.stylix
+            sops-nix.nixosModules.sops
+            {
+              nixpkgs.overlays = [
+                nix-claude-code.overlays.default
+              ];
+
+              nixpkgs.config.allowUnfreePredicate =
+                pkg:
+                builtins.elem (nixpkgs.lib.getName pkg) [
+                  "claude"
+                ];
+            }
+          ];
+        };
+
         work-nest-wsl = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs self; };
           modules = [
